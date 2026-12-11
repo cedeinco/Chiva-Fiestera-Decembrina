@@ -3,15 +3,610 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscripción – Chiva Fiestera Decembrina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    html,body{margin:0;height:100%;overflow:hidden;background:#FFF8EE}
-    iframe{border:0;width:100%;height:100%;display:block}
+    :root{
+      --rojo:#B3122E; --rojo-osc:#7A1020; --verde:#0F7A4A; --verde-osc:#0A5534;
+      --oro:#F2B705; --crema:#FFF8EE; --texto:#2B2B2B; --gris:#6B6B6B; --borde:#EADBC8;
+      --radio:16px; --sombra:0 10px 30px rgba(122,16,32,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:'Poppins',sans-serif; color:var(--texto);
+      background:var(--crema);
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(242,183,5,.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 60%, rgba(179,18,46,.08) 0 2px, transparent 3px);
+      background-size:48px 48px, 64px 64px;
+    }
+
+    /* ---------- Encabezado ---------- */
+    .hero{
+      position:relative; overflow:hidden; color:#fff; text-align:center;
+      padding:42px 20px 70px;
+      background:linear-gradient(135deg,var(--rojo) 0%,var(--rojo-osc) 45%,var(--verde-osc) 100%);
+    }
+    .luces{position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-around}
+    .luces span{width:10px; height:14px; border-radius:50%; margin-top:6px; animation:brillo 1.6s infinite}
+    .luces span:nth-child(3n){background:var(--oro)}
+    .luces span:nth-child(3n+1){background:#ff5a6e; animation-delay:.4s}
+    .luces span:nth-child(3n+2){background:#4be39b; animation-delay:.8s}
+    @keyframes brillo{0%,100%{opacity:.35}50%{opacity:1; box-shadow:0 0 12px currentColor}}
+    .iconos-hero{display:flex; justify-content:center; gap:14px; margin-bottom:14px}
+    .iconos-hero i{
+      width:54px; height:54px; display:grid; place-items:center; font-size:24px;
+      background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25);
+      border-radius:50%; backdrop-filter:blur(4px);
+    }
+    .iconos-hero i.grande{width:66px; height:66px; font-size:30px; background:var(--oro); color:var(--rojo-osc); border:none}
+    .hero h1{margin:0; font-size:clamp(26px,5vw,40px); font-weight:800; letter-spacing:.3px}
+    .hero p.sub{margin:8px auto 0; max-width:640px; font-size:clamp(14px,2.6vw,17px); opacity:.95}
+    .chips{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:18px}
+    .chip{background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.3); border-radius:999px; padding:6px 14px; font-size:13px}
+    .chip i{color:var(--oro); margin-right:6px}
+
+    /* ---------- Contenedor ---------- */
+    .wrap{max-width:820px; margin:-44px auto 40px; padding:0 16px; position:relative}
+    .card{background:#fff; border-radius:var(--radio); box-shadow:var(--sombra); padding:24px; margin-bottom:18px; border:1px solid #f3e7d7}
+    .card-titulo{display:flex; align-items:center; gap:12px; margin:0 0 18px}
+    .card-titulo .ico{
+      width:44px; height:44px; flex:0 0 44px; border-radius:12px; display:grid; place-items:center;
+      color:#fff; font-size:19px; background:linear-gradient(135deg,var(--rojo),var(--verde));
+    }
+    .card-titulo h2{margin:0; font-size:19px; font-weight:700}
+    .card-titulo small{display:block; color:var(--gris); font-weight:400; font-size:13px}
+
+    .info ul{margin:0; padding-left:0; list-style:none; display:grid; gap:10px}
+    .info li{display:flex; gap:10px; font-size:14px; line-height:1.45}
+    .info li i{color:var(--verde); margin-top:3px}
+
+    /* ---------- Campos ---------- */
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .full{grid-column:1/-1}
+    @media(max-width:640px){.grid{grid-template-columns:1fr}}
+    label.lbl{display:block; font-size:14px; font-weight:600; margin-bottom:6px}
+    label.lbl .req{color:var(--rojo)}
+    .campo{position:relative}
+    .campo > i{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--gris); font-size:15px; pointer-events:none}
+    input[type=text],input[type=tel],input[type=email],input[type=date],select{
+      width:100%; font:inherit; font-size:15px; padding:12px 14px 12px 42px;
+      border:1.5px solid var(--borde); border-radius:12px; background:#fff; color:var(--texto);
+      transition:border-color .2s, box-shadow .2s; appearance:none;
+    }
+    select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; padding-right:36px}
+    input:focus,select:focus{outline:none; border-color:var(--verde); box-shadow:0 0 0 4px rgba(15,122,74,.12)}
+    .ayuda{font-size:12px; color:var(--gris); margin-top:5px}
+    .edad{display:none; margin-top:8px; font-size:13px; font-weight:600; padding:5px 12px; border-radius:999px; width:max-content}
+    .edad.mayor{display:inline-block; background:#E7F6EE; color:var(--verde-osc)}
+    .edad.menor{display:inline-block; background:#FFF0D1; color:#8A5A00}
+
+    /* ---------- Población (tarjetas) ---------- */
+    .opciones{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    @media(max-width:640px){.opciones{grid-template-columns:1fr 1fr}}
+    .opcion input{display:none}
+    .opcion label{
+      display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; cursor:pointer;
+      padding:16px 10px; border:1.5px solid var(--borde); border-radius:14px; font-size:13.5px; font-weight:500;
+      transition:all .2s; height:100%;
+    }
+    .opcion label i{font-size:26px; color:var(--rojo)}
+    .opcion label:hover{border-color:var(--oro); transform:translateY(-2px)}
+    .opcion input:checked + label{border-color:var(--verde); background:#EFFAF4; box-shadow:0 0 0 3px rgba(15,122,74,.15)}
+    .opcion input:checked + label i{color:var(--verde)}
+
+    /* ---------- Archivos ---------- */
+    .archivo input{display:none}
+    .archivo label.zona{
+      display:flex; align-items:center; gap:14px; cursor:pointer; padding:14px 16px;
+      border:2px dashed var(--borde); border-radius:14px; transition:all .2s; background:#FFFCF7;
+    }
+    .archivo label.zona:hover{border-color:var(--oro); background:#FFF6E3}
+    .archivo .zona .ico-a{width:44px; height:44px; flex:0 0 44px; border-radius:12px; display:grid; place-items:center; background:#FDE8EB; color:var(--rojo); font-size:20px}
+    .archivo .zona .txt b{display:block; font-size:14.5px}
+    .archivo .zona .txt span{font-size:12.5px; color:var(--gris); word-break:break-all}
+    .archivo.ok label.zona{border-style:solid; border-color:var(--verde); background:#EFFAF4}
+    .archivo.ok .zona .ico-a{background:var(--verde); color:#fff}
+
+    /* ---------- Acudiente ---------- */
+    #secAcudiente{display:none; border-left:5px solid var(--oro)}
+    #secAcudiente.visible{display:block; animation:entrar .35s ease}
+    #zonaAutorizacion{display:none}
+    #zonaAutorizacion.visible{display:block}
+    @keyframes entrar{from{opacity:0; transform:translateY(-8px)}to{opacity:1; transform:none}}
+
+    /* ---------- Checks ---------- */
+    .check{display:flex; gap:12px; align-items:flex-start; padding:12px 0; font-size:14px; line-height:1.5; cursor:pointer}
+    .check input{width:20px; height:20px; accent-color:var(--verde); margin-top:2px; flex:0 0 20px}
+
+    /* ---------- Botón ---------- */
+    .btn{
+      width:100%; border:none; cursor:pointer; font:inherit; font-size:17px; font-weight:700; color:#fff;
+      padding:16px; border-radius:14px; display:flex; justify-content:center; align-items:center; gap:10px;
+      background:linear-gradient(135deg,var(--rojo),var(--verde)); box-shadow:0 10px 24px rgba(179,18,46,.25);
+      transition:transform .15s, box-shadow .15s;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow:0 14px 28px rgba(179,18,46,.32)}
+    .btn:disabled{opacity:.6; cursor:not-allowed; transform:none}
+
+    /* ---------- Overlay / mensajes ---------- */
+    #overlay{position:fixed; inset:0; background:rgba(43,10,16,.65); display:none; place-items:center; z-index:50}
+    #overlay.visible{display:grid}
+    .cargando{background:#fff; padding:30px 34px; border-radius:18px; text-align:center; max-width:320px}
+    .cargando i{font-size:44px; color:var(--verde); animation:girar 1.4s linear infinite}
+    .cargando p{margin:14px 0 0; font-weight:600}
+    @keyframes girar{to{transform:rotate(360deg)}}
+
+    #toast{
+      position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(120px);
+      background:var(--rojo-osc); color:#fff; padding:14px 20px; border-radius:12px; font-size:14px;
+      display:flex; gap:10px; align-items:center; max-width:92%; z-index:60; transition:transform .3s;
+    }
+    #toast.visible{transform:translateX(-50%) translateY(0)}
+
+    .exito, .cerrado{text-align:center; padding:40px 24px}
+    .exito .grande-ico{width:90px; height:90px; margin:0 auto 16px; border-radius:50%; display:grid; place-items:center; font-size:42px; color:#fff; background:linear-gradient(135deg,var(--verde),var(--verde-osc))}
+    .cerrado .grande-ico{background:linear-gradient(135deg,var(--rojo),var(--rojo-osc))}
+    .exito h2{margin:0 0 8px; font-size:26px}
+    .consec{display:inline-block; margin:14px 0; font-size:28px; font-weight:800; color:var(--rojo); background:#FFF4E5; padding:8px 22px; border-radius:12px; letter-spacing:1px}
+    .exito p{color:var(--gris); line-height:1.6}
+    .aviso{background:#FFF0D1; color:#8A5A00; padding:12px 16px; border-radius:12px; font-size:14px; margin-top:12px}
+    .pie{text-align:center; font-size:12.5px; color:var(--gris); padding:10px 0 30px}
+    .oculto{display:none}
   </style>
 </head>
 <body>
-  <iframe src="https://script.google.com/macros/s/AKfycbw_TzK7iXdKaffhjVCaPzvIR4ENLon0bKbnfphu7dlZDJV6Hj8iRsZO-KCYNBppINE7/exec"
-          allow="clipboard-write"
-          title="Formulario de inscripción"></iframe>
+
+  <!-- ================= ENCABEZADO ================= -->
+  <header class="hero">
+    <div class="luces"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="iconos-hero">
+      <i class="fa-solid fa-music"></i>
+      <i class="fa-solid fa-masks-theater"></i>
+      <i class="fa-solid fa-bus grande"></i>
+      <i class="fa-solid fa-gift"></i>
+      <i class="fa-solid fa-star"></i>
+    </div>
+    <h1>Chiva Fiestera Decembrina</h1>
+    <p class="sub">Con la Sabiduría, Damos Inicio a la Felicidad Decembrina</p>
+    <div class="chips">
+      <span class="chip"><i class="fa-solid fa-ticket"></i>60 Cupos</span>
+      <span class="chip"><i class="fa-solid fa-location-dot"></i>Localidad Rafael Uribe Uribe</span>
+      <span class="chip"><i class="fa-solid fa-people-group"></i>Presupuestos Participativos No. 55266</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ================= INSCRIPCIONES CERRADAS ================= -->
+    <section id="vistaCerrada" class="card cerrado oculto">
+      <div class="grande-ico exito"><i class="fa-solid fa-lock"></i></div>
+      <h2>Inscripciones Cerradas</h2>
+      <p>Gracias por tu interés. En este momento no estamos recibiendo inscripciones.</p>
+    </section>
+
+    <!-- ================= FORMULARIO ================= -->
+    <form id="formulario" novalidate>
+
+      <!-- Información -->
+      <section class="card info">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-circle-info"></i></div>
+          <h2>Antes de Empezar<small>Ten a la mano estos documentos (foto o PDF)</small></h2>
+        </div>
+        <ul>
+          <li><i class="fa-solid fa-house-circle-check"></i><span><b>Soporte de residencia:</b> recibo público no mayor a 2 meses, o certificado de residencia, laboral o académico dentro de la localidad no mayor a 1 mes.</span></li>
+          <li><i class="fa-solid fa-id-card"></i><span><b>Documento de identidad.</b></span></li>
+          <li><i class="fa-solid fa-notes-medical"></i><span><b>Certificado de EPS y/o ADRES.</b></span></li>
+          <li><i class="fa-solid fa-child"></i><span><b>Menores de edad:</b> autorización de participación firmada por el acudiente.</span></li>
+          <li><i class="fa-solid fa-trophy"></i><span>Se seleccionan las <b>primeras 60 personas</b> que se inscriban y cumplan con todos los requisitos.</span></li>
+        </ul>
+      </section>
+
+      <!-- Datos personales -->
+      <section class="card">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-user"></i></div>
+          <h2>Datos Personales<small>Escribe tus datos tal como aparecen en tu documento</small></h2>
+        </div>
+        <div class="grid">
+          <div>
+            <label class="lbl" for="nombres">Nombres <span class="req">*</span></label>
+            <div class="campo"><i class="fa-regular fa-user"></i><input type="text" id="nombres" required placeholder="Ej: María Fernanda"></div>
+          </div>
+          <div>
+            <label class="lbl" for="apellidos">Apellidos <span class="req">*</span></label>
+            <div class="campo"><i class="fa-regular fa-user"></i><input type="text" id="apellidos" required placeholder="Ej: Rodríguez Gómez"></div>
+          </div>
+          <div>
+            <label class="lbl" for="tipoDoc">Tipo de Documento <span class="req">*</span></label>
+            <div class="campo"><i class="fa-regular fa-id-card"></i>
+              <select id="tipoDoc" required>
+                <option value="">Selecciona…</option>
+                <option>Cédula de Ciudadanía</option>
+                <option>Tarjeta de Identidad</option>
+                <option>Registro Civil</option>
+                <option>Cédula de Extranjería</option>
+                <option>Permiso por Protección Temporal (PPT)</option>
+                <option>Pasaporte</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="numeroDoc">Número de Documento <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-hashtag"></i><input type="text" id="numeroDoc" required inputmode="numeric" placeholder="Sin puntos ni espacios"></div>
+          </div>
+          <div>
+            <label class="lbl" for="fechaNacimiento">Fecha de Nacimiento <span class="req">*</span></label>
+            <div class="campo"><i class="fa-regular fa-calendar"></i><input type="date" id="fechaNacimiento" required></div>
+            <span id="badgeEdad" class="edad"></span>
+          </div>
+          <div>
+            <label class="lbl" for="telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+            <div class="campo"><i class="fa-brands fa-whatsapp"></i><input type="tel" id="telefono" required inputmode="tel" pattern="[0-9 +]{7,15}" placeholder="Ej: 3001234567"></div>
+          </div>
+          <div class="full">
+            <label class="lbl" for="correo">Correo Electrónico <span style="color:var(--gris);font-weight:400">(opcional)</span></label>
+            <div class="campo"><i class="fa-regular fa-envelope"></i><input type="email" id="correo" placeholder="Ej: nombre@correo.com"></div>
+            <div class="ayuda">Si lo escribes, te llegará la confirmación de tu inscripción.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ubicación -->
+      <section class="card">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-map-location-dot"></i></div>
+          <h2>Ubicación<small>Debes vivir, trabajar o estudiar en la localidad</small></h2>
+        </div>
+        <div class="grid">
+          <div class="full">
+            <label class="lbl" for="direccion">Dirección <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-house"></i><input type="text" id="direccion" required placeholder="Ej: Calle 27 Sur # 12 - 34"></div>
+          </div>
+          <div>
+            <label class="lbl" for="barrio">Barrio <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-city"></i><input type="text" id="barrio" required placeholder="Ej: Quiroga"></div>
+          </div>
+          <div>
+            <label class="lbl" for="upz">UPZ <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-map-pin"></i>
+              <select id="upz" required>
+                <option value="">Selecciona…</option>
+                <option>UPZ 36 – San José</option>
+                <option>UPZ 39 – Quiroga</option>
+                <option>UPZ 53 – Marco Fidel Suárez</option>
+                <option>UPZ 54 – Marruecos</option>
+                <option>UPZ 55 – Diana Turbay</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Población prioritaria -->
+      <section class="card">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-heart"></i></div>
+          <h2>Población Prioritaria <span class="req" style="color:var(--rojo)">*</span><small>Selecciona la opción que te identifica</small></h2>
+        </div>
+        <div class="opciones">
+          <div class="opcion"><input type="radio" name="poblacion" id="p1" value="Adulto Mayor"><label for="p1"><i class="fa-solid fa-person-cane"></i>Adulto Mayor</label></div>
+          <div class="opcion"><input type="radio" name="poblacion" id="p2" value="Madre Cabeza de Familia"><label for="p2"><i class="fa-solid fa-person-breastfeeding"></i>Madre Cabeza de Familia</label></div>
+          <div class="opcion"><input type="radio" name="poblacion" id="p3" value="Infancia"><label for="p3"><i class="fa-solid fa-child-reaching"></i>Infancia</label></div>
+          <div class="opcion"><input type="radio" name="poblacion" id="p4" value="Otra Población"><label for="p4"><i class="fa-solid fa-people-roof"></i>Otra Población</label></div>
+        </div>
+      </section>
+
+      <!-- Acudiente (solo menores) -->
+      <section class="card" id="secAcudiente">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-user-shield"></i></div>
+          <h2>Datos del Acudiente<small>Obligatorio para menores de 18 años</small></h2>
+        </div>
+        <div class="grid">
+          <div class="full">
+            <label class="lbl" for="acuNombre">Nombre Completo del Acudiente <span class="req">*</span></label>
+            <div class="campo"><i class="fa-regular fa-user"></i><input type="text" id="acuNombre" class="acu" placeholder="Nombres y apellidos"></div>
+          </div>
+          <div>
+            <label class="lbl" for="acuTipoDoc">Tipo de Documento <span class="req">*</span></label>
+            <div class="campo"><i class="fa-regular fa-id-card"></i>
+              <select id="acuTipoDoc" class="acu">
+                <option value="">Selecciona…</option>
+                <option>Cédula de Ciudadanía</option>
+                <option>Cédula de Extranjería</option>
+                <option>Permiso por Protección Temporal (PPT)</option>
+                <option>Pasaporte</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="acuNumeroDoc">Número de Documento <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-hashtag"></i><input type="text" id="acuNumeroDoc" class="acu" inputmode="numeric" placeholder="Sin puntos ni espacios"></div>
+          </div>
+          <div>
+            <label class="lbl" for="acuParentesco">Parentesco <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-people-arrows"></i>
+              <select id="acuParentesco" class="acu">
+                <option value="">Selecciona…</option>
+                <option>Madre</option><option>Padre</option><option>Abuelo(a)</option>
+                <option>Tío(a)</option><option>Hermano(a)</option><option>Tutor(a) Legal</option><option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="lbl" for="acuTelefono">Teléfono del Acudiente <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-phone"></i><input type="tel" id="acuTelefono" class="acu" inputmode="tel" pattern="[0-9 +]{7,15}" placeholder="Ej: 3001234567"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Documentos -->
+      <section class="card">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-folder-open"></i></div>
+          <h2>Documentos<small>Foto (JPG o PNG) o PDF de máximo <span class="maxmb"></span> MB — puedes tomar la foto con el celular</small></h2>
+        </div>
+        <div class="grid">
+          <div class="full">
+            <label class="lbl" for="tipoSoporte">Tipo de Soporte de Residencia <span class="req">*</span></label>
+            <div class="campo"><i class="fa-solid fa-file-circle-check"></i>
+              <select id="tipoSoporte" required>
+                <option value="">Selecciona…</option>
+                <option>Recibo de Servicio Público (no mayor a 2 meses)</option>
+                <option>Certificado de Residencia (no mayor a 1 mes)</option>
+                <option>Certificación Laboral en la Localidad (no mayor a 1 mes)</option>
+                <option>Certificación Académica en la Localidad (no mayor a 1 mes)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="full archivo" data-key="identidad">
+            <input type="file" id="f_identidad" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*">
+            <label class="zona" for="f_identidad">
+              <div class="ico-a"><i class="fa-solid fa-id-card"></i></div>
+              <div class="txt"><b>Documento de Identidad *</b><span>Toca para adjuntar</span></div>
+            </label>
+          </div>
+          <div class="full archivo" data-key="residencia">
+            <input type="file" id="f_residencia" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*">
+            <label class="zona" for="f_residencia">
+              <div class="ico-a"><i class="fa-solid fa-house-circle-check"></i></div>
+              <div class="txt"><b>Soporte de Residencia *</b><span>Toca para adjuntar</span></div>
+            </label>
+          </div>
+          <div class="full archivo" data-key="eps">
+            <input type="file" id="f_eps" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*">
+            <label class="zona" for="f_eps">
+              <div class="ico-a"><i class="fa-solid fa-notes-medical"></i></div>
+              <div class="txt"><b>Certificado EPS y/o ADRES *</b><span>Toca para adjuntar</span></div>
+            </label>
+          </div>
+          <div class="full archivo" data-key="autorizacion" id="zonaAutorizacion">
+            <input type="file" id="f_autorizacion" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/*">
+            <label class="zona" for="f_autorizacion">
+              <div class="ico-a"><i class="fa-solid fa-file-signature"></i></div>
+              <div class="txt"><b>Autorización Firmada por el Acudiente *</b><span>Toca para adjuntar</span></div>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Autorización -->
+      <section class="card">
+        <div class="card-titulo">
+          <div class="ico"><i class="fa-solid fa-shield-halved"></i></div>
+          <h2>Autorizaciones<small>Ley 1581 de 2012 – Protección de Datos Personales</small></h2>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="aceptaDatos">
+          <span>Autorizo el tratamiento de mis datos personales y el uso de mi imagen (fotografías y video) para fines de registro, divulgación y soporte de la actividad, de acuerdo con la Ley 1581 de 2012. <b>En caso de menores de edad, esta autorización la otorga el acudiente.</b></span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="declara">
+          <span>Declaro que la información y los documentos entregados son verídicos, y entiendo que si soy seleccionado(a) deberé firmar la autorización de uso de imagen y datos.</span>
+        </label>
+      </section>
+
+      <button type="submit" class="btn" id="btnEnviar"><i class="fa-solid fa-paper-plane"></i>Enviar Inscripción</button>
+    </form>
+
+    <!-- ================= ÉXITO ================= -->
+    <section id="vistaExito" class="card exito oculto">
+      <div class="grande-ico"><i class="fa-solid fa-check"></i></div>
+      <h2>¡Inscripción Recibida!</h2>
+      <p id="txtExito"></p>
+      <div class="consec" id="txtConsecutivo"></div>
+      <p>Guarda este número. Revisaremos tus documentos y te contactaremos por WhatsApp o correo para confirmar tu cupo.</p>
+      <div id="avisoEspera" class="aviso oculto"><i class="fa-solid fa-hourglass-half"></i> Tu inscripción llegó después de los primeros 60 registros; podrías quedar en lista de espera.</div>
+    </section>
+
+    <div class="pie"><i class="fa-solid fa-snowflake"></i> Localidad Rafael Uribe Uribe · Presupuestos Participativos No. 55266</div>
+  </main>
+
+  <!-- Overlay de carga -->
+  <div id="overlay"><div class="cargando"><i class="fa-solid fa-snowflake"></i><p id="txtCarga">Enviando tu inscripción…</p></div></div>
+  <div id="toast"><i class="fa-solid fa-triangle-exclamation"></i><span id="toastTxt"></span></div>
+
+  <script>
+    // ===== URL de la aplicación web de Apps Script (termina en /exec) =====
+    const API_URL = 'https://script.google.com/macros/s/AKfycbw_TzK7iXdKaffhjVCaPzvIR4ENLon0bKbnfphu7dlZDJV6Hj8iRsZO-KCYNBppINE7/exec';
+
+    let MAX_MB = 4;
+    const $ = (id) => document.getElementById(id);
+    let esMenor = false;
+
+    function aplicarConfig(cfg) {
+      MAX_MB = Number(cfg.maxMb) || MAX_MB;
+      document.querySelectorAll('.maxmb').forEach(e => e.textContent = MAX_MB);
+      if (cfg.abiertas === false) {
+        $('formulario').classList.add('oculto');
+        $('vistaCerrada').classList.remove('oculto');
+      }
+    }
+    aplicarConfig({ maxMb: MAX_MB });
+    fetch(API_URL + '?api=config').then(r => r.json()).then(aplicarConfig).catch(() => {});
+    $('fechaNacimiento').max = new Date().toISOString().slice(0, 10);
+
+    /* ---------- Edad y acudiente ---------- */
+    function calcularEdad(iso) {
+      const [a, m, d] = iso.split('-').map(Number);
+      const hoy = new Date();
+      let edad = hoy.getFullYear() - a;
+      if (hoy.getMonth() + 1 < m || (hoy.getMonth() + 1 === m && hoy.getDate() < d)) edad--;
+      return edad;
+    }
+    $('fechaNacimiento').addEventListener('change', (e) => {
+      const b = $('badgeEdad');
+      if (!e.target.value) { b.className = 'edad'; esMenor = false; toggleAcudiente(); return; }
+      const edad = calcularEdad(e.target.value);
+      esMenor = edad < 18;
+      b.className = 'edad ' + (esMenor ? 'menor' : 'mayor');
+      b.innerHTML = esMenor
+        ? `<i class="fa-solid fa-child"></i> ${edad} años – Menor de edad`
+        : `<i class="fa-solid fa-user-check"></i> ${edad} años`;
+      toggleAcudiente();
+    });
+    function toggleAcudiente() {
+      $('secAcudiente').classList.toggle('visible', esMenor);
+      $('zonaAutorizacion').classList.toggle('visible', esMenor);
+      document.querySelectorAll('.acu').forEach(el => el.required = esMenor);
+    }
+
+    /* ---------- Archivos ---------- */
+    const archivos = {};
+    document.querySelectorAll('.archivo').forEach(box => {
+      const input = box.querySelector('input');
+      const span = box.querySelector('.txt span');
+      input.addEventListener('change', () => {
+        const f = input.files[0];
+        const key = box.dataset.key;
+        if (!f) return;
+        const okTipo = /pdf|jpe?g|png/i.test(f.type) || /\.(pdf|jpe?g|png)$/i.test(f.name);
+        if (!okTipo) { toast('Solo se permiten archivos PDF, JPG o PNG.'); input.value = ''; return; }
+        const esImg = /^image\//i.test(f.type) || /\.(jpe?g|png)$/i.test(f.name);
+        const limite = esImg ? 25 : MAX_MB;   // las fotos se comprimen solas antes de enviar
+        if (f.size > limite * 1024 * 1024) { toast(esImg ? 'La foto es demasiado grande.' : `El PDF supera ${MAX_MB} MB.`); input.value = ''; return; }
+        archivos[key] = f;
+        box.classList.add('ok');
+        box.querySelector('.ico-a i').className = 'fa-solid fa-check';
+        span.textContent = f.name + ' · ' + (f.size / 1024 / 1024).toFixed(2) + ' MB';
+      });
+    });
+    function leerBase64(f) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res({ nombre: f.name, tipo: f.type || 'application/octet-stream', base64: String(r.result).split(',')[1] });
+        r.onerror = () => rej(new Error('No se pudo leer el archivo ' + f.name));
+        r.readAsDataURL(f);
+      });
+    }
+    // Reduce las fotos del celular (que pesan 3–8 MB) a unos 300–600 KB sin perder legibilidad
+    function comprimirImagen(f) {
+      return new Promise((res, rej) => {
+        const url = URL.createObjectURL(f);
+        const img = new Image();
+        img.onload = () => {
+          const MAX = 1800;
+          const k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          const dataUrl = c.toDataURL('image/jpeg', 0.82);
+          res({ nombre: f.name.replace(/\.[^.]+$/, '') + '.jpg', tipo: 'image/jpeg', base64: dataUrl.split(',')[1] });
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+        img.src = url;
+      });
+    }
+    async function leerArchivo(f) {
+      let r;
+      if (/^image\/(jpeg|png)$/i.test(f.type)) {
+        try { r = await comprimirImagen(f); } catch (e) { r = null; }
+      }
+      if (!r) r = await leerBase64(f);
+      if (r.base64.length * 0.75 > MAX_MB * 1024 * 1024) {
+        throw new Error(`El archivo "${f.name}" sigue pesando más de ${MAX_MB} MB. Intenta con otro archivo.`);
+      }
+      return r;
+    }
+
+    /* ---------- Envío ---------- */
+    $('formulario').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target;
+
+      if (!form.checkValidity()) {
+        const inv = form.querySelector(':invalid');
+        inv.focus();
+        inv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        toast('Revisa el campo: ' + (inv.closest('div').parentElement.querySelector('.lbl')?.innerText.replace('*', '').trim() || 'obligatorio'));
+        return;
+      }
+      const pob = document.querySelector('input[name=poblacion]:checked');
+      if (!pob) { toast('Selecciona la población prioritaria.'); return; }
+
+      const requeridos = ['identidad', 'residencia', 'eps'].concat(esMenor ? ['autorizacion'] : []);
+      const nombresDoc = { identidad: 'Documento de identidad', residencia: 'Soporte de residencia', eps: 'Certificado EPS / ADRES', autorizacion: 'Autorización del acudiente' };
+      const falta = requeridos.find(k => !archivos[k]);
+      if (falta) { toast('Falta adjuntar: ' + nombresDoc[falta]); return; }
+
+      if (!$('aceptaDatos').checked || !$('declara').checked) { toast('Debes aceptar las autorizaciones.'); return; }
+
+      mostrarCarga(true, 'Preparando documentos…');
+      try {
+        const adj = {};
+        for (const k of requeridos) adj[k] = await leerArchivo(archivos[k]);
+
+        const v = (id) => $(id).value.trim();
+        const datos = {
+          nombres: v('nombres'), apellidos: v('apellidos'), tipoDoc: v('tipoDoc'), numeroDoc: v('numeroDoc'),
+          fechaNacimiento: v('fechaNacimiento'), telefono: v('telefono'), correo: v('correo'),
+          direccion: v('direccion'), barrio: v('barrio'), upz: v('upz'), poblacion: pob.value,
+          tipoSoporte: v('tipoSoporte'),
+          acuNombre: v('acuNombre'), acuTipoDoc: v('acuTipoDoc'), acuNumeroDoc: v('acuNumeroDoc'),
+          acuParentesco: v('acuParentesco'), acuTelefono: v('acuTelefono'),
+          aceptaDatos: true, declara: true, archivos: adj
+        };
+
+        $('txtCarga').textContent = 'Enviando tu inscripción…';
+        const resp = await fetch(API_URL, { method: 'POST', body: JSON.stringify(datos) });
+        const r = await resp.json();
+        if (!r.ok) throw new Error(r.error || 'No se pudo enviar la inscripción.');
+
+        mostrarCarga(false);
+        form.classList.add('oculto');
+        $('txtExito').innerHTML = `Gracias, <b>${r.nombre}</b>. Tu número de inscripción es:`;
+        $('txtConsecutivo').textContent = r.consecutivo;
+        $('avisoEspera').classList.toggle('oculto', !r.listaEspera);
+        $('vistaExito').classList.remove('oculto');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        mostrarCarga(false);
+        toast(err.message === 'Failed to fetch'
+          ? 'No hay conexión o la señal está débil. Revisa tu internet e intenta de nuevo.'
+          : err.message);
+      }
+    });
+
+    function mostrarCarga(on, txt) {
+      $('overlay').classList.toggle('visible', on);
+      $('btnEnviar').disabled = on;
+      if (txt) $('txtCarga').textContent = txt;
+    }
+    let tId;
+    function toast(msg) {
+      $('toastTxt').textContent = msg;
+      $('toast').classList.add('visible');
+      clearTimeout(tId);
+      tId = setTimeout(() => $('toast').classList.remove('visible'), 4500);
+    }
+  </script>
 </body>
 </html>
